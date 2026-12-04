@@ -1,19 +1,17 @@
 "use strict";
 
-
-class QuizValidationError extends Error {
+class QuizError extends Error {
   constructor(message) {
     super(message);
-    this.name = "QuizValidationError";
+    this.name = "QuizError";
   }
 }
-
 
 const quizTopics = [
   {
     id: "html-css",
     title: "HTML5 & CSS3",
-    description: "Test your knowledge of semantic tags, forms, Flexbox, and CSS Grid.",
+    description: "Semantic tags, forms, Flexbox, CSS Grid, and media queries.",
     questions: [
       {
         question: "Which HTML5 element is used to define navigation links?",
@@ -27,7 +25,7 @@ const quizTopics = [
       },
       {
         question: "How do you declare a CSS custom property (variable)?",
-        options: ["--main-color: #2563eb;", "$main-color: #2563eb;", "@main-color: #2563eb;", "var(main-color): #2563eb;"],
+        options: ["--main-color: #0f766e;", "$main-color: #0f766e;", "@main-color: #0f766e;", "var(main-color): #0f766e;"],
         correctIndex: 0
       },
       {
@@ -45,7 +43,7 @@ const quizTopics = [
   {
     id: "js-basics",
     title: "JavaScript Fundamentals",
-    description: "Variables, functions, scope, arrays, and ES6+ syntax.",
+    description: "Variables, strict mode, closures, operators, and ES6 syntax.",
     questions: [
       {
         question: "Which keyword declares a block-scoped variable whose value cannot be reassigned?",
@@ -87,7 +85,7 @@ const quizTopics = [
   {
     id: "oop-js",
     title: "OOP in JavaScript",
-    description: "Classes, constructors, inheritance, and prototypes.",
+    description: "Classes, constructors, inheritance, encapsulation, and prototypes.",
     questions: [
       {
         question: "Which method is automatically called when creating a new ES6 class instance?",
@@ -119,7 +117,7 @@ const quizTopics = [
   {
     id: "dom-async",
     title: "DOM & Error Handling",
-    description: "Selecting elements, events, try-catch, and async basics.",
+    description: "DOM events, delegation, try-catch-finally, and async JS.",
     questions: [
       {
         question: "Which method attaches an event handler to a DOM element?",
@@ -155,8 +153,7 @@ const quizTopics = [
   }
 ];
 
-/* ES6 Class to manage quiz state and score calculation */
-class QuizSession {
+class Quiz {
   constructor(topic) {
     this.topic = topic;
     this.questions = topic.questions;
@@ -169,16 +166,16 @@ class QuizSession {
     return this.questions[this.currentIndex];
   }
 
-  recordAnswer(optionIndex) {
+  saveAnswer(optionIndex) {
     this.selectedAnswers[this.currentIndex] = optionIndex;
   }
 
-  hasNextQuestion() {
+  hasNext() {
     return this.currentIndex < this.questions.length - 1;
   }
 
-  moveToNext() {
-    if (this.hasNextQuestion()) {
+  next() {
+    if (this.hasNext()) {
       this.currentIndex += 1;
       return true;
     }
@@ -197,27 +194,23 @@ class QuizSession {
   }
 }
 
-/* Closure to hold the active quiz session */
-const createQuizController = () => {
-  let activeSession = null;
+const quizStore = (() => {
+  let activeQuiz = null;
 
   return {
     start(topic) {
-      activeSession = new QuizSession(topic);
-      return activeSession;
+      activeQuiz = new Quiz(topic);
+      return activeQuiz;
     },
-    getSession() {
-      return activeSession;
+    current() {
+      return activeQuiz;
     },
-    reset() {
-      activeSession = null;
+    clear() {
+      activeQuiz = null;
     }
   };
-};
+})();
 
-const quizController = createQuizController();
-
-/* DOM Element Selections */
 const topicSection = document.getElementById("topic-section");
 const quizSection = document.getElementById("quiz-section");
 const resultSection = document.getElementById("result-section");
@@ -241,7 +234,6 @@ const reviewListEl = document.getElementById("review-list");
 const retryBtn = document.getElementById("retry-btn");
 const newTopicBtn = document.getElementById("new-topic-btn");
 
-/* Helper to switch visible screen */
 const showSection = (sectionToShow) => {
   topicSection.classList.add("hidden");
   quizSection.classList.add("hidden");
@@ -249,7 +241,6 @@ const showSection = (sectionToShow) => {
 
   sectionToShow.classList.remove("hidden");
   sectionToShow.classList.remove("fade-in");
-  // Trigger reflow so animation plays again cleanly
   void sectionToShow.offsetWidth;
   sectionToShow.classList.add("fade-in");
 
@@ -266,7 +257,6 @@ const showSection = (sectionToShow) => {
   }
 };
 
-/* Render topic cards from the quizTopics array */
 const renderTopics = () => {
   topicListEl.innerHTML = "";
 
@@ -287,7 +277,7 @@ const renderTopics = () => {
 
     const meta = document.createElement("span");
     meta.className = "topic-meta";
-    meta.textContent = `${questions.length} Questions \u2192`;
+    meta.textContent = `${questions.length} Questions`;
 
     card.appendChild(heading);
     card.appendChild(desc);
@@ -296,19 +286,17 @@ const renderTopics = () => {
   }
 };
 
-/* Render the current question and its answer options */
 const renderQuestion = () => {
-  const session = quizController.getSession();
-  if (!session) {
+  const quiz = quizStore.current();
+  if (!quiz) {
     return;
   }
 
-  const currentQuestion = session.getCurrentQuestion();
-  const { question, options } = currentQuestion;
-  const totalQuestions = session.questions.length;
-  const currentNumber = session.currentIndex + 1;
+  const { question, options } = quiz.getCurrentQuestion();
+  const totalQuestions = quiz.questions.length;
+  const currentNumber = quiz.currentIndex + 1;
 
-  activeTopicLabel.textContent = session.topic.title;
+  activeTopicLabel.textContent = quiz.topic.title;
   questionCounterEl.textContent = `Question ${currentNumber} of ${totalQuestions}`;
 
   const progressPercent = (currentNumber / totalQuestions) * 100;
@@ -318,7 +306,6 @@ const renderQuestion = () => {
   errorMessageEl.classList.add("hidden");
   errorMessageEl.textContent = "";
 
-  // Clear previous options
   optionsContainerEl.innerHTML = "";
 
   for (let i = 0; i < options.length; i += 1) {
@@ -339,14 +326,9 @@ const renderQuestion = () => {
     optionsContainerEl.appendChild(label);
   }
 
-  if (session.hasNextQuestion()) {
-    nextBtn.textContent = "Next Question";
-  } else {
-    nextBtn.textContent = "Finish Quiz";
-  }
+  nextBtn.textContent = quiz.hasNext() ? "Next Question" : "Finish Quiz";
 };
 
-/* Draw circular score indicator on HTML5 Canvas */
 const drawScoreCanvas = (score, total) => {
   const ctx = scoreCanvas.getContext("2d");
   if (!ctx) {
@@ -358,65 +340,60 @@ const drawScoreCanvas = (score, total) => {
   const centerX = width / 2;
   const centerY = height / 2;
   const radius = 62;
-  const percentage = total > 0 ? score / total : 0;
+  const ratio = total > 0 ? score / total : 0;
 
   ctx.clearRect(0, 0, width, height);
 
-
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = "#e2e8f0";
+  ctx.strokeStyle = "#e7e5e4";
   ctx.lineWidth = 14;
   ctx.stroke();
 
-
   const startAngle = -Math.PI / 2;
-  const endAngle = startAngle + Math.PI * 2 * percentage;
+  const endAngle = startAngle + Math.PI * 2 * ratio;
 
   ctx.beginPath();
   ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-  ctx.strokeStyle = percentage >= 0.6 ? "#15803d" : "#2563eb";
+  ctx.strokeStyle = ratio >= 0.6 ? "#15803d" : "#0f766e";
   ctx.lineWidth = 14;
   ctx.lineCap = "round";
   ctx.stroke();
 
-  // Percentage text in center
-  ctx.fillStyle = "#1e293b";
-  ctx.font = "bold 24px Segoe UI, sans-serif";
+  ctx.fillStyle = "#1c1917";
+  ctx.font = "bold 24px Georgia, serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`${Math.round(percentage * 100)}%`, centerX, centerY);
+  ctx.fillText(`${Math.round(ratio * 100)}%`, centerX, centerY);
 };
 
-/* Render final score and answer review */
 const renderResults = () => {
-  const session = quizController.getSession();
-  if (!session) {
+  const quiz = quizStore.current();
+  if (!quiz) {
     return;
   }
 
-  const finalScore = session.calculateScore();
-  const totalQuestions = session.questions.length;
+  const finalScore = quiz.calculateScore();
+  const totalQuestions = quiz.questions.length;
   const percentage = Math.round((finalScore / totalQuestions) * 100);
 
-  resultTopicNameEl.textContent = `Topic: ${session.topic.title}`;
-  scoreTextEl.textContent = `Your Score: ${finalScore} / ${totalQuestions}`;
+  resultTopicNameEl.textContent = `Topic: ${quiz.topic.title}`;
+  scoreTextEl.textContent = `Score: ${finalScore} / ${totalQuestions}`;
 
   if (percentage >= 80) {
-    feedbackTextEl.textContent = "Excellent work! You have a strong grasp of this topic.";
+    feedbackTextEl.textContent = "Great score! You got most of these right.";
   } else if (percentage >= 60) {
-    feedbackTextEl.textContent = "Good job! Review any missed questions to master it.";
+    feedbackTextEl.textContent = "Good effort. Check the missed answers below.";
   } else {
-    feedbackTextEl.textContent = "Keep practicing! Try the quiz again to improve your score.";
+    feedbackTextEl.textContent = "Keep practicing and try this topic again.";
   }
 
   drawScoreCanvas(finalScore, totalQuestions);
 
-
   reviewListEl.innerHTML = "";
-  for (let i = 0; i < session.questions.length; i += 1) {
-    const q = session.questions[i];
-    const userIndex = session.selectedAnswers[i];
+  for (let i = 0; i < quiz.questions.length; i += 1) {
+    const q = quiz.questions[i];
+    const userIndex = quiz.selectedAnswers[i];
     const isCorrect = userIndex === q.correctIndex;
 
     const item = document.createElement("li");
@@ -445,8 +422,7 @@ const renderResults = () => {
   showSection(resultSection);
 };
 
-
-const startQuizByTopicId = (topicId) => {
+const startQuiz = (topicId) => {
   let chosenTopic = null;
 
   for (let i = 0; i < quizTopics.length; i += 1) {
@@ -460,19 +436,17 @@ const startQuizByTopicId = (topicId) => {
     return;
   }
 
-  quizController.start(chosenTopic);
+  quizStore.start(chosenTopic);
   showSection(quizSection);
   renderQuestion();
 };
-
 
 topicListEl.addEventListener("click", (event) => {
   const card = event.target.closest(".topic-card");
   if (!card) {
     return;
   }
-  const topicId = card.dataset.topicId;
-  startQuizByTopicId(topicId);
+  startQuiz(card.dataset.topicId);
 });
 
 topicListEl.addEventListener("keydown", (event) => {
@@ -482,10 +456,9 @@ topicListEl.addEventListener("keydown", (event) => {
       return;
     }
     event.preventDefault();
-    startQuizByTopicId(card.dataset.topicId);
+    startQuiz(card.dataset.topicId);
   }
 });
-
 
 optionsContainerEl.addEventListener("change", (event) => {
   if (event.target.type !== "radio") {
@@ -506,22 +479,21 @@ optionsContainerEl.addEventListener("change", (event) => {
 });
 
 nextBtn.addEventListener("click", () => {
-  const session = quizController.getSession();
-  if (!session) {
+  const quiz = quizStore.current();
+  if (!quiz) {
     return;
   }
 
   try {
     const checkedRadio = optionsContainerEl.querySelector('input[name="quiz-option"]:checked');
     if (!checkedRadio) {
-      throw new QuizValidationError("Please select an answer before continuing.");
+      throw new QuizError("Please choose an answer first.");
     }
 
-    const chosenIndex = Number(checkedRadio.value);
-    session.recordAnswer(chosenIndex);
+    quiz.saveAnswer(Number(checkedRadio.value));
 
-    if (session.hasNextQuestion()) {
-      session.moveToNext();
+    if (quiz.hasNext()) {
+      quiz.next();
       renderQuestion();
     } else {
       renderResults();
@@ -530,29 +502,25 @@ nextBtn.addEventListener("click", () => {
     errorMessageEl.textContent = error.message;
     errorMessageEl.classList.remove("hidden");
   } finally {
-
     nextBtn.blur();
   }
 });
 
-
 retryBtn.addEventListener("click", () => {
-  const session = quizController.getSession();
-  if (!session) {
+  const quiz = quizStore.current();
+  if (!quiz) {
     return;
   }
-  startQuizByTopicId(session.topic.id);
+  startQuiz(quiz.topic.id);
 });
 
-
 const returnToTopics = () => {
-  quizController.reset();
+  quizStore.clear();
   showSection(topicSection);
 };
 
 newTopicBtn.addEventListener("click", returnToTopics);
 homeBtn.addEventListener("click", returnToTopics);
-
 
 renderTopics();
 showSection(topicSection);
