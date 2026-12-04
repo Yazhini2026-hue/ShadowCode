@@ -24,11 +24,8 @@
 
   <main class="container main-content">
     <section id="topic-section" class="panel fade-in" aria-labelledby="topic-heading">
-      <div class="section-intro">
-        <h2 id="topic-heading">Pick a Topic</h2>
-        <p>Choose a subject below to begin the quiz.</p>
-      </div>
-
+      <h2 id="topic-heading" class="section-title">Pick a Topic</h2>
+      <p class="section-sub">Choose a subject below to begin the quiz.</p>
       <div id="topic-list" class="topic-grid"></div>
     </section>
 
@@ -37,19 +34,14 @@
         <span id="active-topic-label" class="topic-tag">Topic</span>
         <span id="question-counter" class="counter-text">Question 1 of 5</span>
       </div>
-
       <div class="progress-track" aria-hidden="true">
         <div id="progress-bar" class="progress-fill"></div>
       </div>
-
       <article class="question-box">
         <h2 id="question-text">Question text</h2>
-
         <form id="quiz-form" novalidate>
           <div id="options-container" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
-
           <p id="error-message" class="error-text hidden" role="alert"></p>
-
           <div class="quiz-actions">
             <button type="button" id="next-btn" class="btn btn-primary">Next Question</button>
           </div>
@@ -60,21 +52,15 @@
     <section id="result-section" class="panel hidden" aria-labelledby="result-heading">
       <div class="result-summary">
         <h2 id="result-heading">Final Score</h2>
-        <p id="result-topic-name" class="result-topic"></p>
-
-        <div class="canvas-wrapper">
-          <canvas id="score-canvas" width="160" height="160" aria-label="Score chart"></canvas>
-        </div>
-
+        <p id="result-topic-name" class="muted-text"></p>
+        <canvas id="score-canvas" width="160" height="160" aria-label="Score chart"></canvas>
         <p id="score-text" class="score-display">Score: 0 / 5</p>
-        <p id="feedback-text" class="feedback-message"></p>
-
+        <p id="feedback-text" class="muted-text"></p>
         <div class="result-actions">
           <button type="button" id="retry-btn" class="btn btn-primary">Retry Topic</button>
           <button type="button" id="new-topic-btn" class="btn btn-outline">Choose Another Topic</button>
         </div>
       </div>
-
       <article class="review-box">
         <h3>Your Answers</h3>
         <ul id="review-list" class="review-list"></ul>
@@ -83,11 +69,8 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>BrainQuest Interactive Quiz System</p>
-    </div>
+    <p>BrainQuest Interactive Quiz System</p>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
