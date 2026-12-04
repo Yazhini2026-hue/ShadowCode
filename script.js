@@ -1,280 +1,214 @@
 "use strict";
 
-class QuizError extends Error {
-  constructor(message) {
-    super(message);
-    this.name = "QuizError";
-  }
-}
-
 const quizTopics = [
   {
     id: "html-css",
     title: "HTML5 & CSS3",
     description: "Semantic tags, forms, Flexbox, CSS Grid, and media queries.",
     questions: [
-      { question: "Which HTML5 element is used to define navigation links?", options: ["<section>", "<nav>", "<header>", "<aside>"], correctIndex: 1 },
-      { question: "Which CSS property is used to create a flexible box layout?", options: ["display: block", "display: grid", "display: flex", "position: relative"], correctIndex: 2 },
-      { question: "How do you declare a CSS custom property (variable)?", options: ["--main-color: #0f766e;", "$main-color: #0f766e;", "@main-color: #0f766e;", "var(main-color): #0f766e;"], correctIndex: 0 },
-      { question: "Which HTML attribute stores custom data private to the page?", options: ["meta-*", "custom-*", "info-*", "data-*"], correctIndex: 3 },
-      { question: "Which CSS rule makes a design adapt to different screen widths?", options: ["@keyframes", "@media", "@import", "@font-face"], correctIndex: 1 }
+      { question: "Which HTML5 element defines navigation links?", options: ["<section>", "<nav>", "<header>", "<aside>"], answer: 1 },
+      { question: "Which CSS property creates a flexible box layout?", options: ["display: block", "display: grid", "display: flex", "position: relative"], answer: 2 },
+      { question: "How do you declare a CSS custom property?", options: ["--color: #0f766e;", "$color: #0f766e;", "@color: #0f766e;", "var(color): #0f766e;"], answer: 0 },
+      { question: "Which HTML attribute stores custom page data?", options: ["meta-*", "custom-*", "info-*", "data-*"], answer: 3 },
+      { question: "Which CSS rule adapts styles to screen sizes?", options: ["@keyframes", "@media", "@import", "@font-face"], answer: 1 }
     ]
   },
   {
     id: "js-basics",
     title: "JavaScript Fundamentals",
-    description: "Variables, strict mode, closures, operators, and ES6 syntax.",
+    description: "Variables, strict mode, closures, operators, and ES6.",
     questions: [
-      { question: "Which keyword declares a block-scoped variable whose value cannot be reassigned?", options: ["var", "let", "const", "static"], correctIndex: 2 },
-      { question: "What does \"use strict\"; do in JavaScript?", options: ["Enables stricter parsing and error handling", "Loads external CSS files", "Converts JavaScript into HTML", "Stops all loops from running"], correctIndex: 0 },
-      { question: "Which syntax is a template literal in ES6?", options: ["'Hello ' + name", "\"Hello name\"", "`Hello ${name}`", "(Hello name)"], correctIndex: 2 },
-      { question: "What is a closure in JavaScript?", options: ["A loop that never terminates", "A function that remembers variables from its outer scope", "A method to close the browser tab", "An HTML tag without a closing slash"], correctIndex: 1 },
-      { question: "Which operator checks both value and data type equality?", options: ["=", "==", "===", "!="], correctIndex: 2 }
+      { question: "Which keyword declares a constant variable?", options: ["var", "let", "const", "static"], answer: 2 },
+      { question: "What does \"use strict\"; enable?", options: ["Stricter error checking", "External CSS loading", "HTML conversion", "Loop pausing"], answer: 0 },
+      { question: "Which syntax is a template literal?", options: ["'Hi ' + name", "\"Hi name\"", "`Hi ${name}`", "(Hi name)"], answer: 2 },
+      { question: "Which operator checks both value and type?", options: ["=", "==", "===", "!="], answer: 2 },
+      { question: "What is a closure in JavaScript?", options: ["An infinite loop", "A function remembering its outer scope", "A browser tab close method", "A self-closing HTML tag"], answer: 1 }
     ]
   },
   {
     id: "oop-js",
     title: "OOP in JavaScript",
-    description: "Classes, constructors, inheritance, encapsulation, and prototypes.",
+    description: "Classes, constructors, inheritance, and prototypes.",
     questions: [
-      { question: "Which method is automatically called when creating a new ES6 class instance?", options: ["init()", "constructor()", "create()", "render()"], correctIndex: 1 },
-      { question: "Which keyword allows a class to inherit from another class?", options: ["inherits", "implements", "extends", "prototype"], correctIndex: 2 },
-      { question: "In a child class constructor, what function calls the parent class constructor?", options: ["parent()", "base()", "this()", "super()"], correctIndex: 3 },
-      { question: "What OOP concept bundles data and methods together while hiding internal details?", options: ["Encapsulation", "Hoisting", "Delegation", "Propagation"], correctIndex: 0 },
-      { question: "How are shared methods inherited by objects created with a constructor function?", options: ["Using the prototype object", "Using the CSS box model", "Using try-catch blocks", "Using HTML forms"], correctIndex: 0 }
+      { question: "Which method runs when creating a class instance?", options: ["init()", "constructor()", "create()", "render()"], answer: 1 },
+      { question: "Which keyword inherits from another class?", options: ["inherits", "implements", "extends", "prototype"], answer: 2 },
+      { question: "Which function calls the parent constructor?", options: ["parent()", "base()", "this()", "super()"], answer: 3 },
+      { question: "How do constructor functions share methods?", options: ["Via prototype", "Via CSS grid", "Via try-catch", "Via forms"], answer: 0 },
+      { question: "Which OOP concept hides internal object details?", options: ["Encapsulation", "Hoisting", "Delegation", "Propagation"], answer: 0 }
     ]
   },
   {
     id: "dom-async",
     title: "DOM & Error Handling",
-    description: "DOM events, delegation, try-catch-finally, and async JS.",
+    description: "Events, delegation, try-catch-finally, and async JS.",
     questions: [
-      { question: "Which method attaches an event handler to a DOM element?", options: ["attachEventListener()", "addEventListener()", "bindClick()", "onEvent()"], correctIndex: 1 },
-      { question: "What is event delegation?", options: ["Deleting an event from memory", "Handling child events using a single listener on a parent element", "Blocking all mouse clicks on a page", "Running JavaScript before HTML loads"], correctIndex: 1 },
-      { question: "Which block in try-catch-finally always runs regardless of whether an error occurred?", options: ["try", "catch", "finally", "throw"], correctIndex: 2 },
-      { question: "Which keyword pauses an async function until a Promise settles?", options: ["wait", "defer", "pause", "await"], correctIndex: 3 },
-      { question: "Which built-in browser API is commonly used to make asynchronous HTTP requests?", options: ["Fetch API", "Canvas API", "Box Model API", "Style API"], correctIndex: 0 }
+      { question: "Which method attaches an event listener?", options: ["attachEvent()", "addEventListener()", "bindClick()", "onEvent()"], answer: 1 },
+      { question: "Which block always runs in try-catch-finally?", options: ["try", "catch", "finally", "throw"], answer: 2 },
+      { question: "Which keyword waits for a Promise in async functions?", options: ["wait", "defer", "pause", "await"], answer: 3 },
+      { question: "Which built-in API makes async HTTP requests?", options: ["Fetch API", "Canvas API", "Box API", "Style API"], answer: 0 },
+      { question: "What is event delegation?", options: ["Deleting an event", "Handling child events on a parent", "Blocking mouse clicks", "Pausing scripts"], answer: 1 }
     ]
   }
 ];
 
-class Quiz {
-  constructor(topic) {
-    this.topic = topic;
-    this.questions = topic.questions;
-    this.index = 0;
-    this.answers = [];
-  }
+let currentTopic = null;
+let currentIndex = 0;
+let userAnswers = [];
 
-  current() {
-    return this.questions[this.index];
-  }
+const getEl = (id) => document.getElementById(id);
+const topicSection = getEl("topic-section");
+const quizSection = getEl("quiz-section");
+const resultSection = getEl("result-section");
+const topicList = getEl("topic-list");
+const optionsList = getEl("options-container");
+const errorMsg = getEl("error-message");
+const homeBtn = getEl("home-btn");
+const nextBtn = getEl("next-btn");
 
-  hasNext() {
-    return this.index < this.questions.length - 1;
-  }
-
-  calculateScore() {
-    let score = 0;
-    for (let i = 0; i < this.questions.length; i += 1) {
-      if (this.answers[i] === this.questions[i].correctIndex) {
-        score += 1;
-      }
-    }
-    return score;
-  }
-}
-
-const byId = (id) => document.getElementById(id);
-
-const makeEl = (tag, className, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
-};
-
-let activeQuiz = null;
-const topicSection = byId("topic-section");
-const quizSection = byId("quiz-section");
-const resultSection = byId("result-section");
-const topicListEl = byId("topic-list");
-const optionsEl = byId("options-container");
-const errorEl = byId("error-message");
-const homeBtn = byId("home-btn");
-const nextBtn = byId("next-btn");
-
-const showSection = (target) => {
+const showView = (section) => {
   topicSection.classList.add("hidden");
   quizSection.classList.add("hidden");
   resultSection.classList.add("hidden");
-  target.classList.remove("hidden", "fade-in");
-  void target.offsetWidth;
-  target.classList.add("fade-in");
-  homeBtn.classList.toggle("hidden", target === topicSection);
-  document.body.classList.toggle("quiz-fullpage", target === quizSection);
+  section.classList.remove("hidden");
+  homeBtn.classList.toggle("hidden", section === topicSection);
+  document.body.classList.toggle("quiz-fullpage", section === quizSection);
 };
 
 const renderTopics = () => {
-  topicListEl.innerHTML = "";
+  topicList.innerHTML = "";
   for (let i = 0; i < quizTopics.length; i += 1) {
-    const { id, title, description, questions } = quizTopics[i];
-    const card = makeEl("article", "topic-card");
-    card.dataset.topicId = id;
-    card.tabIndex = 0;
-    card.setAttribute("role", "button");
-    card.append(
-      makeEl("h3", "", title),
-      makeEl("p", "", description),
-      makeEl("span", "topic-meta", `${questions.length} Questions`)
-    );
-    topicListEl.appendChild(card);
+    const t = quizTopics[i];
+    const card = document.createElement("article");
+    card.className = "topic-card";
+    card.dataset.id = t.id;
+    card.innerHTML = `<h3>${t.title}</h3><p>${t.description}</p><span class="topic-meta">${t.questions.length} Questions</span>`;
+    topicList.appendChild(card);
   }
 };
 
 const renderQuestion = () => {
-  const { question, options } = activeQuiz.current();
-  const total = activeQuiz.questions.length;
-  const num = activeQuiz.index + 1;
+  const q = currentTopic.questions[currentIndex];
+  const total = currentTopic.questions.length;
+  getEl("topic-label").textContent = currentTopic.title;
+  getEl("question-counter").textContent = `Question ${currentIndex + 1} of ${total}`;
+  getEl("progress-bar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+  getEl("question-text").textContent = q.question;
+  errorMsg.classList.add("hidden");
+  optionsList.innerHTML = "";
 
-  byId("active-topic-label").textContent = activeQuiz.topic.title;
-  byId("question-counter").textContent = `Question ${num} of ${total}`;
-  byId("progress-bar").style.width = `${(num / total) * 100}%`;
-  byId("question-text").textContent = question;
-  errorEl.classList.add("hidden");
-  optionsEl.innerHTML = "";
-
-  for (let i = 0; i < options.length; i += 1) {
-    const label = makeEl("label", "option-label");
-    const radio = makeEl("input");
+  for (let i = 0; i < q.options.length; i += 1) {
+    const label = document.createElement("label");
+    label.className = "option-label";
+    const radio = document.createElement("input");
     radio.type = "radio";
     radio.name = "quiz-option";
     radio.value = String(i);
-    label.append(radio, makeEl("span", "", options[i]));
-    optionsEl.appendChild(label);
+    const span = document.createElement("span");
+    span.textContent = q.options[i];
+    label.append(radio, span);
+    optionsList.appendChild(label);
   }
-
-  nextBtn.textContent = activeQuiz.hasNext() ? "Next Question" : "Finish Quiz";
+  nextBtn.textContent = currentIndex < total - 1 ? "Next Question" : "Finish Quiz";
 };
 
-const drawScoreCanvas = (score, total) => {
-  const canvas = byId("score-canvas");
+const drawScore = (score, total) => {
+  const canvas = getEl("score-canvas");
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
+  const ratio = score / total;
   const cx = canvas.width / 2;
-  const cy = canvas.height / 2;
-  const ratio = total > 0 ? score / total : 0;
-
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.lineWidth = 14;
+  ctx.lineWidth = 12;
 
   ctx.beginPath();
-  ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+  ctx.arc(cx, cx, 54, 0, Math.PI * 2);
   ctx.strokeStyle = "#e7e5e4";
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.arc(cx, cy, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+  ctx.arc(cx, cx, 54, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
   ctx.strokeStyle = ratio >= 0.6 ? "#15803d" : "#0f766e";
-  ctx.lineCap = "round";
   ctx.stroke();
 
   ctx.fillStyle = "#1c1917";
-  ctx.font = "bold 24px Georgia, serif";
+  ctx.font = "bold 22px Georgia, serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(`${Math.round(ratio * 100)}%`, cx, cy);
+  ctx.fillText(`${Math.round(ratio * 100)}%`, cx, cx);
 };
 
-const renderResults = () => {
-  const score = activeQuiz.calculateScore();
-  const total = activeQuiz.questions.length;
-  const pct = Math.round((score / total) * 100);
-  const reviewList = byId("review-list");
-
-  byId("result-topic-name").textContent = `Topic: ${activeQuiz.topic.title}`;
-  byId("score-text").textContent = `Score: ${score} / ${total}`;
-  byId("feedback-text").textContent = pct >= 80
-    ? "Great score! You got most of these right."
-    : pct >= 60
-      ? "Good effort. Check the missed answers below."
-      : "Keep practicing and try this topic again.";
-
-  drawScoreCanvas(score, total);
+const showResults = () => {
+  let score = 0;
+  const questions = currentTopic.questions;
+  const reviewList = getEl("review-list");
   reviewList.innerHTML = "";
 
-  for (let i = 0; i < total; i += 1) {
-    const q = activeQuiz.questions[i];
-    const picked = activeQuiz.answers[i];
-    const ok = picked === q.correctIndex;
-    const item = makeEl("li", `review-item ${ok ? "correct" : "incorrect"}`);
-    const detail = ok
-      ? `Your answer: ${q.options[picked]} (Correct)`
-      : `Your answer: ${q.options[picked]} | Correct answer: ${q.options[q.correctIndex]}`;
-    item.append(makeEl("p", "review-question", `${i + 1}. ${q.question}`), makeEl("p", "review-detail", detail));
+  for (let i = 0; i < questions.length; i += 1) {
+    const q = questions[i];
+    const ok = userAnswers[i] === q.answer;
+    if (ok) score += 1;
+    const item = document.createElement("li");
+    item.className = `review-item ${ok ? "correct" : "incorrect"}`;
+    const title = document.createElement("p");
+    title.className = "review-question";
+    title.textContent = `${i + 1}. ${q.question}`;
+    const info = document.createElement("p");
+    info.textContent = ok
+      ? `Your answer: ${q.options[userAnswers[i]]} (Correct)`
+      : `Your answer: ${q.options[userAnswers[i]]} | Correct: ${q.options[q.answer]}`;
+    item.append(title, info);
     reviewList.appendChild(item);
   }
 
-  showSection(resultSection);
+  const pct = Math.round((score / questions.length) * 100);
+  getEl("result-topic").textContent = `Topic: ${currentTopic.title}`;
+  getEl("score-text").textContent = `Score: ${score} / ${questions.length}`;
+  getEl("feedback-text").textContent = pct >= 75 ? "Great score!" : pct >= 50 ? "Good effort!" : "Keep practicing!";
+  drawScore(score, questions.length);
+  showView(resultSection);
 };
 
-const startQuiz = (topicId) => {
-  const topic = quizTopics.find((item) => item.id === topicId);
-  if (!topic) return;
-  activeQuiz = new Quiz(topic);
-  showSection(quizSection);
+const startQuiz = (id) => {
+  currentTopic = quizTopics.find((t) => t.id === id);
+  if (!currentTopic) return;
+  currentIndex = 0;
+  userAnswers = [];
+  showView(quizSection);
   renderQuestion();
 };
 
-topicListEl.addEventListener("click", (event) => {
-  const card = event.target.closest(".topic-card");
-  if (card) startQuiz(card.dataset.topicId);
+topicList.addEventListener("click", (e) => {
+  const card = e.target.closest(".topic-card");
+  if (card) startQuiz(card.dataset.id);
 });
 
-topicListEl.addEventListener("keydown", (event) => {
-  const card = event.target.closest(".topic-card");
-  if (card && (event.key === "Enter" || event.key === " ")) {
-    event.preventDefault();
-    startQuiz(card.dataset.topicId);
-  }
-});
-
-optionsEl.addEventListener("change", (event) => {
-  if (event.target.type !== "radio") return;
-  optionsEl.querySelectorAll(".option-label").forEach((el) => el.classList.remove("selected"));
-  event.target.closest(".option-label").classList.add("selected");
-  errorEl.classList.add("hidden");
+optionsList.addEventListener("change", (e) => {
+  if (e.target.type !== "radio") return;
+  optionsList.querySelectorAll(".option-label").forEach((el) => el.classList.remove("selected"));
+  e.target.closest(".option-label").classList.add("selected");
+  errorMsg.classList.add("hidden");
 });
 
 nextBtn.addEventListener("click", () => {
-  if (!activeQuiz) return;
   try {
-    const checked = optionsEl.querySelector('input[name="quiz-option"]:checked');
-    if (!checked) throw new QuizError("Please choose an answer first.");
-    activeQuiz.answers[activeQuiz.index] = Number(checked.value);
-    if (activeQuiz.hasNext()) {
-      activeQuiz.index += 1;
+    const checked = optionsList.querySelector('input[name="quiz-option"]:checked');
+    if (!checked) throw new Error("Please choose an answer first.");
+    userAnswers[currentIndex] = Number(checked.value);
+    if (currentIndex < currentTopic.questions.length - 1) {
+      currentIndex += 1;
       renderQuestion();
     } else {
-      renderResults();
+      showResults();
     }
-  } catch (error) {
-    errorEl.textContent = error.message;
-    errorEl.classList.remove("hidden");
-  } finally {
-    nextBtn.blur();
+  } catch (err) {
+    errorMsg.textContent = err.message;
+    errorMsg.classList.remove("hidden");
   }
 });
 
-const goHome = () => {
-  activeQuiz = null;
-  showSection(topicSection);
-};
-
-byId("retry-btn").addEventListener("click", () => activeQuiz && startQuiz(activeQuiz.topic.id));
-byId("new-topic-btn").addEventListener("click", goHome);
+const goHome = () => { currentTopic = null; showView(topicSection); };
+getEl("retry-btn").addEventListener("click", () => currentTopic && startQuiz(currentTopic.id));
+getEl("new-topic-btn").addEventListener("click", goHome);
 homeBtn.addEventListener("click", goHome);
 
 renderTopics();
-showSection(topicSection);
+showView(topicSection);

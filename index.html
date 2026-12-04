@@ -8,12 +8,12 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container row-between">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">?</span>
         <div>
           <h1 class="brand-title">Brain<span>Quest</span></h1>
-          <p class="tagline">Interactive Quiz System</p>
+          <p class="muted">Interactive Quiz System</p>
         </div>
       </div>
       <nav aria-label="Quiz navigation">
@@ -23,25 +23,23 @@
   </header>
 
   <main class="container main-content">
-    <section id="topic-section" class="panel fade-in" aria-labelledby="topic-heading">
-      <h2 id="topic-heading" class="section-title">Pick a Topic</h2>
-      <p class="section-sub">Choose a subject below to begin the quiz.</p>
+    <section id="topic-section" class="panel">
+      <h2>Pick a Topic</h2>
+      <p class="muted subtitle">Choose a subject below to begin the quiz.</p>
       <div id="topic-list" class="topic-grid"></div>
     </section>
 
-    <section id="quiz-section" class="panel hidden" aria-labelledby="question-text">
-      <div class="quiz-header">
-        <span id="active-topic-label" class="topic-tag">Topic</span>
-        <span id="question-counter" class="counter-text">Question 1 of 5</span>
+    <section id="quiz-section" class="panel hidden">
+      <div class="row-between quiz-top">
+        <span id="topic-label" class="topic-tag">Topic</span>
+        <span id="question-counter" class="muted">Question 1 of 5</span>
       </div>
-      <div class="progress-track" aria-hidden="true">
-        <div id="progress-bar" class="progress-fill"></div>
-      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
       <article class="question-box">
-        <h2 id="question-text">Question text</h2>
-        <form id="quiz-form" novalidate>
-          <div id="options-container" class="options-list" role="radiogroup" aria-labelledby="question-text"></div>
-          <p id="error-message" class="error-text hidden" role="alert"></p>
+        <h2 id="question-text"></h2>
+        <form id="quiz-form">
+          <div id="options-container" class="options-list"></div>
+          <p id="error-message" class="error-text hidden"></p>
           <div class="quiz-actions">
             <button type="button" id="next-btn" class="btn btn-primary">Next Question</button>
           </div>
@@ -49,28 +47,24 @@
       </article>
     </section>
 
-    <section id="result-section" class="panel hidden" aria-labelledby="result-heading">
+    <section id="result-section" class="panel hidden">
       <div class="result-summary">
-        <h2 id="result-heading">Final Score</h2>
-        <p id="result-topic-name" class="muted-text"></p>
-        <canvas id="score-canvas" width="160" height="160" aria-label="Score chart"></canvas>
-        <p id="score-text" class="score-display">Score: 0 / 5</p>
-        <p id="feedback-text" class="muted-text"></p>
+        <h2>Final Score</h2>
+        <p id="result-topic" class="muted"></p>
+        <canvas id="score-canvas" width="140" height="140"></canvas>
+        <p id="score-text" class="score-display"></p>
+        <p id="feedback-text" class="muted"></p>
         <div class="result-actions">
           <button type="button" id="retry-btn" class="btn btn-primary">Retry Topic</button>
           <button type="button" id="new-topic-btn" class="btn btn-outline">Choose Another Topic</button>
         </div>
       </div>
-      <article class="review-box">
-        <h3>Your Answers</h3>
-        <ul id="review-list" class="review-list"></ul>
-      </article>
+      <h3>Your Answers</h3>
+      <ul id="review-list" class="review-list"></ul>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>BrainQuest Interactive Quiz System</p>
-  </footer>
+  <footer class="site-footer">BrainQuest Interactive Quiz System</footer>
   <script src="script.js"></script>
 </body>
 </html>
