@@ -32,12 +32,6 @@ h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
 .site-header { background: var(--surface); border-bottom: 2px solid var(--border); padding: 12px 0; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid var(--accent);
-  color: var(--accent); font-family: Georgia, serif; font-weight: 700; font-size: 1.3rem;
-  display: flex; align-items: center; justify-content: center;
-}
 .brand-title { font-size: 1.35rem; line-height: 1.15; }
 .brand-title span { color: var(--accent); }
 
