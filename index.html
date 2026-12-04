@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrainQuest – Interactive Quiz System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">BQ</span>
+        <div>
+          <h1>BrainQuest</h1>
+          <p class="tagline">Interactive Quiz System</p>
+        </div>
+      </div>
+      <nav aria-label="Quiz navigation">
+        <button type="button" id="home-btn" class="btn btn-outline hidden">All Topics</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="topic-section" class="card fade-in" aria-labelledby="topic-heading">
+      <div class="section-intro">
+        <h2 id="topic-heading">Choose a Quiz Topic</h2>
+        <p>Select any topic below to start answering questions one by one.</p>
+      </div>
+
+      <div id="topic-list" class="topic-grid">
+      </div>
+    </section>
+
+    <section id="quiz-section" class="card hidden" aria-labelledby="question-text">
+      <div class="quiz-header">
+        <span id="active-topic-label" class="topic-pill">Topic</span>
+        <span id="question-counter" class="counter-text">Question 1 of 5</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <article class="question-box">
+        <h2 id="question-text">Question text goes here</h2>
+
+        <form id="quiz-form" novalidate>
+          <div id="options-container" class="options-list" role="radiogroup" aria-labelledby="question-text">
+          </div>
+
+          <p id="error-message" class="error-text hidden" role="alert"></p>
+
+          <div class="quiz-actions">
+            <button type="button" id="next-btn" class="btn btn-primary">Next Question</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+
+    <section id="result-section" class="card hidden" aria-labelledby="result-heading">
+      <div class="result-summary">
+        <h2 id="result-heading">Quiz Completed!</h2>
+        <p id="result-topic-name" class="result-topic"></p>
+
+        <div class="canvas-wrapper">
+          <canvas id="score-canvas" width="160" height="160" aria-label="Score chart"></canvas>
+        </div>
+
+        <p id="score-text" class="score-display">Your Score: 0 / 5</p>
+        <p id="feedback-text" class="feedback-message"></p>
+
+        <div class="result-actions">
+          <button type="button" id="retry-btn" class="btn btn-primary">Retry Topic</button>
+          <button type="button" id="new-topic-btn" class="btn btn-outline">Choose Another Topic</button>
+        </div>
+      </div>
+
+      <article class="review-box">
+        <h3>Answer Review</h3>
+        <ul id="review-list" class="review-list">
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>BrainQuest &ndash; Interactive Quiz System</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
