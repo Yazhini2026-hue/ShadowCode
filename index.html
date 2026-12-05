@@ -3,65 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BrainQuest - Interactive Quiz System</title>
+  <title>BrainQuest - Online Quiz</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container row-between">
+  <header>
+    <div class="header-bar">
       <div>
-        <h1 class="brand-title">Brain<span>Quest</span></h1>
-        <p class="muted">Interactive Quiz System</p>
+        <h1>BrainQuest</h1>
+        <p>Interactive Quiz System</p>
       </div>
-      <nav aria-label="Quiz navigation">
-        <button type="button" id="home-btn" class="btn btn-outline hidden">All Topics</button>
+      <nav>
+        <button type="button" id="home-btn" class="secondary-btn hidden">All Topics</button>
       </nav>
     </div>
   </header>
 
-  <main class="container main-content">
-    <section id="topic-section" class="panel">
-      <h2>Pick a Topic</h2>
-      <p class="muted subtitle">Choose a subject below to begin the quiz.</p>
+  <main>
+    <section id="topic-screen" class="box">
+      <h2>Choose a Topic</h2>
+      <p class="info-text">Click a topic to start the quiz.</p>
       <div id="topic-list" class="topic-grid"></div>
     </section>
 
-    <section id="quiz-section" class="panel hidden">
-      <div class="row-between quiz-top">
-        <span id="topic-label" class="topic-tag">Topic</span>
-        <span id="question-counter" class="muted">Question 1 of 5</span>
+    <section id="quiz-screen" class="full-quiz hidden">
+      <div class="quiz-top">
+        <span id="topic-name" class="topic-label"></span>
+        <span id="question-count"></span>
       </div>
-      <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
-      <article class="question-box">
+      <article class="quiz-body">
         <h2 id="question-text"></h2>
         <form id="quiz-form">
-          <div id="options-container" class="options-list"></div>
-          <p id="error-message" class="error-text hidden"></p>
-          <div class="quiz-actions">
-            <button type="button" id="next-btn" class="btn btn-primary">Next Question</button>
+          <div id="options-box" class="options-grid"></div>
+          <p id="error-msg" class="error hidden"></p>
+          <div class="btn-row">
+            <button type="button" id="next-btn" class="primary-btn">Next</button>
           </div>
         </form>
       </article>
     </section>
 
-    <section id="result-section" class="panel hidden">
-      <div class="result-summary">
-        <h2>Final Score</h2>
-        <p id="result-topic" class="muted"></p>
+    <section id="result-screen" class="box hidden">
+      <div class="result-top">
+        <h2>Quiz Result</h2>
+        <p id="result-topic"></p>
         <canvas id="score-canvas" width="140" height="140"></canvas>
-        <p id="score-text" class="score-display"></p>
-        <p id="feedback-text" class="muted"></p>
-        <div class="result-actions">
-          <button type="button" id="retry-btn" class="btn btn-primary">Retry Topic</button>
-          <button type="button" id="new-topic-btn" class="btn btn-outline">Choose Another Topic</button>
+        <p id="score-text" class="score-big"></p>
+        <p id="feedback-text"></p>
+        <div class="result-btns">
+          <button type="button" id="retry-btn" class="primary-btn">Try Again</button>
+          <button type="button" id="back-btn" class="secondary-btn">Change Topic</button>
         </div>
       </div>
-      <h3>Your Answers</h3>
+      <h3>Answer Review</h3>
       <ul id="review-list" class="review-list"></ul>
     </section>
   </main>
 
-  <footer class="site-footer">BrainQuest Interactive Quiz System</footer>
+  <footer>
+    <p>BrainQuest - Interactive Quiz System</p>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
