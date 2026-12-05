@@ -132,23 +132,26 @@ function drawScore(score, total) {
   const percent = score / total;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.lineWidth = 10;
+  ctx.lineWidth = 12;
 
   ctx.beginPath();
-  ctx.arc(70, 70, 50, 0, Math.PI * 2);
+  ctx.moveTo(10, 16);
+  ctx.lineTo(250, 16);
   ctx.strokeStyle = "#dddddd";
   ctx.stroke();
 
-  ctx.beginPath();
-  ctx.arc(70, 70, 50, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * percent);
-  ctx.strokeStyle = "#0056b3";
-  ctx.stroke();
+  if (percent > 0) {
+    ctx.beginPath();
+    ctx.moveTo(10, 16);
+    ctx.lineTo(10 + 240 * percent, 16);
+    ctx.strokeStyle = "#0056b3";
+    ctx.stroke();
+  }
 
   ctx.fillStyle = "#222222";
-  ctx.font = 'bold 20px "Times New Roman", serif';
+  ctx.font = 'bold 18px "Times New Roman", serif';
   ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(Math.round(percent * 100) + "%", 70, 70);
+  ctx.fillText(Math.round(percent * 100) + "%", 130, 42);
 }
 
 function showResult() {
